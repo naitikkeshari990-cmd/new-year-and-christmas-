@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas &amp; New Year Card Studio</title>
+<meta name="claude:search" content="A minimal animated greeting card maker with three modes: Christmas, New Year, or both together. Customize the to and from names, the message, the font, colour palette, lighting (string lights, bokeh, aurora, neon, spotlight) and effects (snow, fireworks, confetti, glitter). Share the greeting by WhatsApp, email or copy. Like an e-card studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Great+Vibes&family=Instrument+Serif:ital@1&family=Pacifico&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08120d;--a:#ff4d5a;--b:#ffd36b;--ink:#f6f3ff;--f:"Great Vibes",cursive;--fs:normal;--hw:400;--ls:0;--k:1.3;--mx:50%;--my:30%;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;transition:background .6s;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.aurora,.spot{position:fixed;inset:0;pointer-events:none;z-index:0}
+.aurora{height:55%;opacity:.38;filter:blur(45px);background:radial-gradient(60% 90% at 25% 0,var(--a),transparent),radial-gradient(60% 90% at 78% 0,var(--b),transparent);animation:sway 12s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(7%) scaleY(1.25);opacity:.55}}
+.spot{z-index:1;background:radial-gradient(circle 280px at var(--mx) var(--my),rgba(255,255,255,.16),transparent 70%)}
+.string{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:4;display:flex;justify-content:space-around;height:44px;pointer-events:none}
+.string::before{content:"";position:absolute;left:0;right:0;top:5px;height:18px;border-bottom:2px solid rgba(255,255,255,.2);border-radius:0 0 50% 50%/0 0 100% 100%}
+.string i{width:11px;height:17px;border-radius:50% 50% 55% 55%;margin-top:13px;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:tw 1.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+[hidden]{display:none!important}
+.tabs{position:relative;z-index:3;display:flex;justify-content:center;padding:58px 12px 0}
+.seg{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.seg button{font:inherit;font-weight:500;font-size:15px;color:var(--ink);background:transparent;border:0;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.25s}
+.seg button[aria-pressed="true"]{background:linear-gradient(100deg,var(--a),var(--b));color:#120c22;font-weight:800}
+.layout{position:relative;z-index:2;display:grid;gap:26px;place-content:center;padding:22px 16px 48px;min-height:calc(100vh - 100px)}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,480px) 370px;align-items:center;gap:44px}}
+.card{position:relative;padding:38px 28px 28px;border-radius:30px;text-align:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 90px -22px var(--a),0 30px 70px rgba(0,0,0,.45);cursor:pointer;font-family:var(--f);font-style:var(--fs)}
+.card.neon{border-color:var(--a);animation:neon 2.4s ease-in-out infinite}
+@keyframes neon{50%{box-shadow:0 0 38px 4px var(--a),0 0 90px 6px var(--b),0 30px 70px rgba(0,0,0,.45)}}
+.hello{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-style:normal;font-size:17px;font-weight:500;opacity:.75;letter-spacing:.02em}
+.year{margin:4px 0 6px;font-weight:var(--hw);letter-spacing:var(--ls);line-height:1;word-break:break-word;background:linear-gradient(100deg,var(--a),var(--b),var(--a));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite;filter:drop-shadow(0 0 26px var(--a))}
+.year.xl{font-size:clamp(88px,25vw,150px)}.year.lg{font-size:clamp(54px,15vw,92px)}
+@keyframes flow{to{background-position:-220% 0}}
+.to{margin:12px 0 0;font-size:calc(clamp(28px,7.5vw,36px)*var(--k));line-height:1.1;word-break:break-word}
+.msg{margin:14px auto 0;max-width:30ch;font-size:calc(clamp(17px,4.4vw,20px)*var(--k));line-height:1.4;color:rgba(246,243,255,.9);white-space:pre-wrap;word-break:break-word}
+.from{margin:16px 0 0;font-size:calc(24px*var(--k));word-break:break-word}
+.count{display:inline-block;margin-top:20px;padding:7px 14px;border-radius:999px;font:500 14px "Bricolage Grotesque",sans-serif;font-style:normal;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.95);opacity:.5}}
+.panel{padding:20px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label,.lbl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);width:100%;min-width:0}
+textarea{resize:none;height:90px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:inherit;font-size:14px;font-weight:500;color:var(--ink);padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;cursor:pointer;transition:.2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:#120c22;border-color:var(--ink)}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{font:inherit;font-weight:800;font-size:15px;padding:11px;border-radius:14px;border:0;cursor:pointer;color:#120c22;background:linear-gradient(100deg,var(--a),var(--b))}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25);font-weight:500}
+.btn:active{transform:scale(.97)}
+:is(input,textarea,button):focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.fab{display:none;position:fixed;z-index:6;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+body.present .panel,body.present .tabs{display:none}body.present .fab{display:block}body.present .layout{grid-template-columns:minmax(0,520px);padding-top:70px}
+.toast{position:fixed;z-index:9;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:10px 18px;border-radius:999px;background:var(--ink);color:#120c22;font-weight:800;font-size:14px;transition:.35s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="aurora" id="L-Aurora" hidden></div>
+<div class="spot" id="L-Spotlight" hidden></div>
+<canvas id="cv"></canvas>
+<div class="string" id="L-String" aria-hidden="true"></div>
+
+<nav class="tabs"><div class="seg" id="modes" role="group" aria-label="Occasion"></div></nav>
+<div class="layout">
+  <section class="card" id="card" aria-live="polite">
+    <p class="hello" id="hello"></p>
+    <h1 class="year" id="yr"></h1>
+    <p class="to" id="vTo"></p>
+    <p class="msg" id="vMsg"></p>
+    <p class="from" id="vFrom"></p>
+    <span class="count" id="cd"></span>
+  </section>
+
+  <section class="panel" aria-label="Customize and send">
+    <div class="row">
+      <label>To<input id="iTo" value="Maya" maxlength="24" autocomplete="off"></label>
+      <label>From<input id="iFrom" value="Sam" maxlength="24" autocomplete="off"></label>
+    </div>
+    <div class="lbl">Message style<div class="chips" id="styles"></div></div>
+    <label>Your message<textarea id="iMsg" maxlength="200"></textarea></label>
+    <div class="lbl">Font<div class="chips" id="fonts"></div></div>
+    <div class="lbl">Colours<div class="chips" id="pals"></div></div>
+    <div class="lbl">Lighting (mix as many as you like)<div class="chips" id="lights"></div></div>
+    <div class="lbl">Effect<div class="chips" id="fxs"></div></div>
+    <div class="actions">
+      <button class="btn" id="go">Celebrate</button>
+      <button class="btn ghost" id="pres">Present</button>
+      <button class="btn" id="share">Share</button>
+      <button class="btn ghost" id="wa">WhatsApp</button>
+      <button class="btn ghost" id="mail">Email</button>
+      <button class="btn ghost" id="copy">Copy text</button>
+    </div>
+  </section>
+</div>
+<button class="fab" id="edit">Edit</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},R=Math.random,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MODES={
+    xmas:{label:'Christmas',hello:'Season’s greetings',head:'Merry Christmas',cls:'lg',pal:'Classic',fx:'Snow',font:'Script',subj:'Merry Christmas!',
+      styles:{Warm:'Wishing you a season full of warmth, light and little miracles. May your days be merry and bright.',Cozy:'Hot chocolate, soft blankets and the people you love. That’s my wish for your Christmas.',Funny:'May your cookies be plentiful, your Wi-Fi strong, and your name firmly on Santa’s nice list.',Short:'Merry Christmas! Sending you all the joy.'}},
+    ny:{label:'New Year',hello:'Happy New Year',cls:'xl',pal:'Neon',fx:'Fireworks',font:'Modern',subj:'Happy New Year!',
+      styles:{Hype:'New year, new energy. Main character era loading. Go get everything you’ve been manifesting.',Heartfelt:'Thank you for being part of my year. Wishing you calm mornings, big wins and people who feel like home.',Funny:'May your sleep be long, your inbox empty, and your resolutions last at least until January 3rd.',Aesthetic:'Close the tabs. Light a candle.\nBegin again, softly.',Cheeky:'Cheers to another lap around the sun. Same me, better boundaries.'}},
+    both:{label:'Both',hello:'Merry Christmas & Happy New Year',cls:'xl',pal:'Gold',fx:'Snow',font:'Serif',subj:'Merry Christmas & Happy New Year!',
+      styles:{Warm:'Wishing you a cozy Christmas and a new year full of good things. Thank you for being in my life.',Hype:'Christmas vibes now, big plans next. Enjoy the holidays, then let’s make the new year unforgettable.',Funny:'Eat the cookies, skip the gym, and I’ll see you in the new year with brand new excuses.',Short:'Merry Christmas and a very happy new year!'}}
+  };
+  var FONTS={Modern:{f:'"Bricolage Grotesque",sans-serif',fs:'normal',hw:800,ls:'-.05em',k:1},Script:{f:'"Great Vibes",cursive',fs:'normal',hw:400,ls:'0',k:1.3},Serif:{f:'"Instrument Serif",Georgia,serif',fs:'italic',hw:400,ls:'-.02em',k:1.15},Playful:{f:'Pacifico,cursive',fs:'normal',hw:400,ls:'0',k:.85},Classic:{f:'"Cormorant Garamond",Georgia,serif',fs:'italic',hw:600,ls:'0',k:1.15}};
+  var PALS={
+    Classic:{bg:'#08120d',a:'#ff4d5a',b:'#ffd36b',cols:['#ff4d5a','#2ecc71','#ffd36b','#ffffff']},
+    Icy:{bg:'#07101f',a:'#9ad7ff',b:'#ffffff',cols:['#9ad7ff','#ffffff','#6c8cff','#c9f1ff']},
+    Neon:{bg:'#0b0714',a:'#ff3d9a',b:'#22e5ff',cols:['#ff3d9a','#7c5cff','#22e5ff','#c6ff3d']},
+    Gold:{bg:'#0d0a06',a:'#ffb02e',b:'#fff1c2',cols:['#ffd36b','#ffb02e','#fff1c2','#ff8a3d']},
+    Pastel:{bg:'#14101f',a:'#ffc2e2',b:'#b5f0ff',cols:['#ffc2e2','#c9b6ff','#b5f0ff','#d7ffc2']},
+    Mono:{bg:'#09090b',a:'#ffffff',b:'#8e93b8',cols:['#ffffff','#cfd3ff','#8e93b8','#ffffff']}
+  };
+  var LIGHTS=['String','Bokeh','Aurora','Neon','Spotlight'],FX=['Snow','Fireworks','Confetti','Glitter','Calm'];
+  var S={mode:'xmas',font:'Script',pal:'Classic',fx:'Snow',on:{String:1,Bokeh:1}};
+
+  function mk(id,items,isOn,cb,dot){
+    var box=$(id);box.innerHTML='';
+    items.forEach(function(n){
+      var b=document.createElement('button');b.type='button';b.className=id==='modes'?'':'chip';b.dataset.n=n;b.setAttribute('aria-pressed',!!isOn(n));
+      if(dot){var d=document.createElement('span');d.className='dot';d.style.background=PALS[n].a;b.appendChild(d)}
+      b.appendChild(document.createTextNode(id==='modes'?MODES[n].label:n));b.onclick=function(){cb(n)};box.appendChild(b);
+    });
+  }
+  function press(id,fn){[].forEach.call($(id).children,function(b){b.setAttribute('aria-pressed',!!fn(b.dataset.n))})}
+  var curStyle='';
+  function setMode(m){
+    S.mode=m;var M=MODES[m];press('modes',function(n){return n===m});
+    mk('styles',Object.keys(M.styles),function(n){return n===Object.keys(M.styles)[0]},setStyle);
+    setStyle(Object.keys(M.styles)[0]);setFont(M.font);setPal(M.pal,1);setFx(M.fx,1);render();tick();celebrate();
+  }
+  function setStyle(n){curStyle=n;$('iMsg').value=MODES[S.mode].styles[n];press('styles',function(x){return x===n});render()}
+  function setFont(n){
+    S.font=n;var F=FONTS[n],s=document.documentElement.style;
+    s.setProperty('--f',F.f);s.setProperty('--fs',F.fs);s.setProperty('--hw',F.hw);s.setProperty('--ls',F.ls);s.setProperty('--k',F.k);press('fonts',function(x){return x===n});
+  }
+  function setPal(n,quiet){
+    S.pal=n;var p=PALS[n],s=document.documentElement.style;s.setProperty('--bg',p.bg);s.setProperty('--a',p.a);s.setProperty('--b',p.b);
+    press('pals',function(x){return x===n});buildString();if(!quiet)burst(innerWidth/2,innerHeight*.35);
+  }
+  function setFx(n,quiet){S.fx=n;press('fxs',function(x){return x===n});if(!quiet&&n!=='Calm')burst(innerWidth/2,innerHeight*.4)}
+  function toggleLight(n){
+    S.on[n]=!S.on[n];press('lights',function(x){return S.on[x]});applyLights();
+  }
+  function applyLights(){
+    $('L-String').hidden=!S.on.String;$('L-Aurora').hidden=!S.on.Aurora;$('L-Spotlight').hidden=!S.on.Spotlight;$('card').classList.toggle('neon',!!S.on.Neon);
+  }
+  function buildString(){
+    var s=$('L-String'),n=Math.ceil(innerWidth/42),k=PALS[S.pal].cols;s.innerHTML='';
+    for(var i=0;i<n;i++){var e=document.createElement('i');e.style.setProperty('--c',k[i%4]);e.style.setProperty('--d',(i%7*.23)+'s');s.appendChild(e)}
+  }
+  mk('modes',Object.keys(MODES),function(n){return n===S.mode},setMode);
+  mk('fonts',Object.keys(FONTS),function(n){return n===S.font},setFont);
+  mk('pals',Object.keys(PALS),function(n){return n===S.pal},function(n){setPal(n)},1);
+  mk('lights',LIGHTS,function(n){return S.on[n]},toggleLight);
+  mk('fxs',FX,function(n){return n===S.fx},function(n){setFx(n)});
+  applyLights();
+
+  // ---- card text ----
+  function yr(){var n=new Date();return n.getMonth()===0&&n.getDate()<=7?n.getFullYear():n.getFullYear()+1}
+  function head(){var M=MODES[S.mode];return M.head||String(yr())}
+  function render(){
+    var M=MODES[S.mode],y=$('yr');
+    $('hello').textContent=M.hello;y.textContent=head();y.className='year '+M.cls;
+    $('vTo').textContent='for '+($('iTo').value.trim()||'you');
+    $('vFrom').textContent='— '+($('iFrom').value.trim()||'me');
+    $('vMsg').textContent=$('iMsg').value.trim()||'Wishing you a brilliant season.';
+  }
+  ['iTo','iFrom'].forEach(function(i){$(i).addEventListener('input',render)});
+  $('iMsg').addEventListener('input',function(){press('styles',function(){return false});render()});
+  function tick(){
+    var n=new Date(),y=n.getFullYear(),t,txt;
+    if(S.mode==='xmas'){
+      t=new Date(y,11,25)-n;
+      if(t<=0){$('cd').textContent=n.getMonth()===11&&n.getDate()<=26?'It’s Christmas. Enjoy every minute.':'Wrapped with love';return}
+      txt='Christmas in '}
+    else{
+      if(n.getMonth()===0&&n.getDate()<=7){$('cd').textContent='It’s here. Happy '+y+'!';return}
+      t=new Date(y+1,0,1)-n;txt='Midnight in '}
+    var d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60,p=function(v){return('0'+v).slice(-2)};
+    $('cd').textContent=txt+d+'d '+p(h)+'h '+p(m)+'m '+p(s)+'s';
+  }
+  setInterval(tick,1000);
+
+  // ---- share ----
+  function msgText(){return head()+'\n\nDear '+($('iTo').value.trim()||'friend')+',\n'+$('iMsg').value.trim()+'\n\n— '+($('iFrom').value.trim()||'me')+'\n\nOpen the animated card maker: '+location.href}
+  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2000)}
+  function out(u){var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  function copy(){
+    var t=msgText(),done=function(){toast('Copied. Paste it anywhere')};
+    try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+    function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){toast('Copy not available')}x.remove()}
+  }
+  $('copy').onclick=copy;
+  $('wa').onclick=function(){out('https://wa.me/?text='+encodeURIComponent(msgText()))};
+  $('mail').onclick=function(){out('mailto:?subject='+encodeURIComponent(MODES[S.mode].subj)+'&body='+encodeURIComponent(msgText()))};
+  $('share').onclick=function(){
+    if(navigator.share){navigator.share({title:MODES[S.mode].subj,text:msgText().split('\n\nOpen')[0],url:location.href}).catch(function(){})}else copy();
+  };
+  function present(on){document.body.classList.toggle('present',on)}
+  $('pres').onclick=function(){present(true);celebrate()};$('edit').onclick=function(){present(false)};
+  addEventListener('keydown',function(e){if(e.key==='Escape')present(false)});
+  addEventListener('pointermove',function(e){var s=document.documentElement.style;s.setProperty('--mx',e.clientX+'px');s.setProperty('--my',e.clientY+'px')});
+
+  // ---- canvas ----
+  var cv=$('cv'),c=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),P=[],rk=[],cf=[],fl=[],bk=[];
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);buildString()}
+  size();addEventListener('resize',size);
+  function col(){var k=PALS[S.pal].cols;return k[(R()*4)|0]}
+  var i;for(i=0;i<9;i++)bk.push({x:R()*W,y:R()*H,r:60+R()*110,vx:(R()-.5)*.25,vy:(R()-.5)*.2,k:i});
+  for(i=0;i<(reduce?30:Math.min(170,innerWidth*innerHeight/7000|0));i++)fl.push({x:R()*W,y:R()*H,r:R()*2.6+.8,v:R()*.9+.4,p:R()*6.28});
+  function launch(x,y){rk.push({x:x,y:H+10,ty:y,vy:-(H*.016+7),c:col()})}
+  function explode(x,y,cc){var n=reduce?30:80,ring=R()<.4,b=3+R()*3,a,s;for(var i=0;i<n;i++){a=i/n*6.283;s=ring?b:R()*b+1;P.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:.012+R()*.01,c:R()<.25?col():cc,r:2+R()*1.5,g:.05})}}
+  function stars(x,y,n){for(var i=0;i<n;i++){var a=R()*6.283,s=R()*4+1;P.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,l:1,d:.015,c:col(),r:2+R()*2,g:.06,star:1})}}
+  function cannon(x,y,dir,n){for(var i=0;i<n;i++){var a=-Math.PI/2+(R()-.5)*1.3+dir*.4,s=R()*13+7;cf.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,w:6+R()*6,h:3+R()*4,rot:R()*6,vr:(R()-.5)*.4,c:col(),t:R()*6})}}
+  function burst(x,y){var f=S.fx;if(f==='Fireworks')launch(x,Math.min(y,H*.6));else if(f==='Confetti')cannon(x,y,0,60);else if(f==='Glitter'||f==='Snow')stars(x,y,36)}
+  function celebrate(){
+    for(var k=0;k<6;k++)(function(j){setTimeout(function(){launch(W*(.15+R()*.7),H*(.12+R()*.35))},j*260)})(k);
+    setTimeout(function(){cannon(0,H,1,60);cannon(W,H,-1,60)},450);
+  }
+  $('go').onclick=celebrate;
+  addEventListener('pointerdown',function(e){
+    if(e.target.closest('.panel,.fab,.tabs'))return;burst(e.clientX,e.clientY);
+    var cd=$('card');cd.classList.remove('pop');void cd.offsetWidth;cd.classList.add('pop');
+  });
+  setInterval(function(){if(document.hidden||reduce)return;
+    if(S.fx==='Fireworks')launch(W*(.1+R()*.8),H*(.1+R()*.4));else if(S.fx==='Confetti'&&R()<.35)cannon(R()<.5?0:W,H,R()<.5?1:-1,30)},2400);
+  function star(x,y,r){c.beginPath();for(var i=0;i<8;i++){var rr=i%2?r*.4:r,a=i*Math.PI/4;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill()}
+  var t=0;
+  function frame(){
+    t+=.01;c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
+    var k=PALS[S.pal].cols,o,g,i;
+    if(S.on.Bokeh)for(i=0;i<bk.length;i++){o=bk[i];o.x+=o.vx;o.y+=o.vy;
+      if(o.x<-o.r)o.x=W+o.r;if(o.x>W+o.r)o.x=-o.r;if(o.y<-o.r)o.y=H+o.r;if(o.y>H+o.r)o.y=-o.r;
+      g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);g.addColorStop(0,k[o.k%4]+'33');g.addColorStop(1,k[o.k%4]+'00');c.fillStyle=g;c.fillRect(o.x-o.r,o.y-o.r,o.r*2,o.r*2)}
+    if(S.fx==='Snow'){c.fillStyle='#fff';for(i=0;i<fl.length;i++){o=fl[i];o.y+=o.v*(o.r*.5+.6);o.x+=Math.sin(t*3+o.p)*.4;if(o.y>H+5){o.y=-5;o.x=R()*W}c.globalAlpha=Math.min(.9,o.r/2.4);c.beginPath();c.arc(o.x,o.y,o.r,0,6.283);c.fill()}}
+    if(S.fx==='Glitter'&&!reduce&&R()<.7)P.push({x:R()*W,y:-6,vx:(R()-.5)*.6,vy:1+R()*1.5,l:1,d:.004,c:col(),r:1.5+R()*2.5,g:0,star:1,tw:1});
+    for(i=rk.length-1;i>=0;i--){o=rk[i];o.y+=o.vy;o.vy*=.985;P.push({x:o.x,y:o.y,vx:(R()-.5)*.5,vy:.6,l:.6,d:.05,c:o.c,r:1.5,g:0});if(o.y<=o.ty||o.vy>-1.5){explode(o.x,o.y,o.c);rk.splice(i,1)}}
+    for(i=P.length-1;i>=0;i--){o=P[i];o.x+=o.vx;o.y+=o.vy;o.vy+=o.g;o.vx*=.985;o.l-=o.d;
+      if(o.l<=0||o.y>H+20){P.splice(i,1);continue}
+      c.globalAlpha=o.tw?o.l*(.5+.5*Math.sin(t*40+i)):o.l;c.fillStyle=o.c;
+      if(o.star)star(o.x,o.y,o.r*2);else{c.beginPath();c.arc(o.x,o.y,o.r,0,6.283);c.fill()}}
+    c.globalCompositeOperation='source-over';
+    for(i=cf.length-1;i>=0;i--){o=cf[i];o.x+=o.vx+Math.sin(t*8+o.t)*.8;o.y+=o.vy;o.vy+=.22;o.vx*=.985;o.vy*=.99;o.rot+=o.vr;
+      if(o.y>H+20){cf.splice(i,1);continue}
+      c.save();c.translate(o.x,o.y);c.rotate(o.rot);c.globalAlpha=.95;c.fillStyle=o.c;c.fillRect(-o.w/2,-o.h/2,o.w,o.h*Math.abs(Math.cos(o.rot*2)+.2));c.restore()}
+    c.globalAlpha=1;requestAnimationFrame(frame);
+  }
+  frame();setMode('xmas');
+})();
+</script>
+</body>
+</html>
